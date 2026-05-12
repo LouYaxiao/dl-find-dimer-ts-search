@@ -1,62 +1,229 @@
-# DL-FIND Dimer / LOR-Dimer Toy Benchmark Experiments
+# DL-FIND Dimer / LOR-Dimer Toy-PES Experiments
 
-This repository is a cleaned research-code package for thesis experiments based on DL-FIND. It collects experimental Fortran source modifications, Python drivers, toy benchmark result tables, plotting scripts, and reproducibility notes.
+This repository organizes thesis-related research code and reproducibility materials for Dimer-type transition-state search experiments based on DL-FIND.
 
-> This is **not** an official DL-FIND distribution. It is an experimental research repository built around a modified DL-FIND/libdlfind workflow.
+本仓库整理了基于 DL-FIND 的 Dimer / LOR-Dimer 过渡态搜索实验代码、修改文件与复现材料。当前版本主要支持 Müller–Brown toy PES 上的最小复现实验，并保留了 Fortran 修改、Python 调用脚本、结果表与工程说明。
 
-## Project scope
+> This is not an official DL-FIND distribution.  
+> 本仓库不是 DL-FIND 的官方发行版本，而是基于 DL-FIND 的实验构建与论文代码整理。
 
-The main reproducible benchmark here is a Müller–Brown toy potential benchmark organized with Baker-style `R1`–`R25` labels. In the scripts, coordinates are read from `R*_start_geom.xyz`, but selected coordinate dimensions are projected onto the two-dimensional Müller–Brown potential. Therefore, the included tables should be interpreted as a controlled toy-PES / MB-25 benchmark, not as a full chemical reproduction of the original Baker molecular reaction set.
+---
 
-## What is included
+## Project Scope
 
-- `modified-src/`: experimental DL-FIND Fortran source files used for Dimer / LOR-Dimer testing.
-- `experiments/mb25/`: Python runners for the Müller–Brown / MB-25-style toy benchmark.
-- `results/tables/`: cleaned result tables for the toy benchmark.
-- `scripts/`: analysis and plotting scripts.
-- `docs/`: build notes, implementation notes, result semantics, and limitations.
-- `archive/`: historical prototypes, intermediate outputs, logs, and reference notes.
+This project focuses on:
 
-## Experimental method mapping
+- modified DL-FIND Fortran source files for experimental Dimer / LOR-Dimer behavior;
+- Python runners for calling `libdlfind` through callback-based energy / gradient evaluation;
+- Müller–Brown toy-PES experiments with Baker-style R1–R25 indexing;
+- ForceCalls counting and partial rotation / translation breakdown;
+- reproducibility notes for rebuilding, rerunning, and interpreting the experiments.
 
-In this experimental build:
+当前仓库的主线是：
 
-- `iopt=1` is used for the baseline Dimer branch.
-- `iopt=20` is used as an entry point for the experimental LOR-Dimer branch.
+> 使用 DL-FIND 调用框架，在 Müller–Brown 玩具势能面上复现 Dimer / LOR-Dimer 相关实验流程。
 
-The `iopt=20` meaning applies only to this modified build and should not be assumed to match upstream DL-FIND defaults.
+---
 
-## Quick start
+## Important Note on R1–R25
 
-The runnable scripts require a locally built `libdlfind` and a compatible Python environment.
+The labels `R1`–`R25` follow a Baker-style indexing convention.  
+However, the current reproducible benchmark in this repository uses a Müller–Brown toy potential projected onto selected coordinate dimensions.
 
-For the phase-breakdown runner, set the DLL path first on Windows:
+Therefore, the current `R1`–`R25` results should be interpreted as:
 
-```bat
+> MB-25 toy-PES benchmark cases with Baker-style labels,
+
+not as a full reproduction of the original Baker molecular reaction benchmark.
+
+中文说明：
+
+本仓库中的 `R1`–`R25` 主要沿用 Baker 风格编号，但当前可复现实验使用的是 Müller–Brown 玩具势能面。它们应理解为受控 toy-PES 数值测试，而不是原始 Baker 分子反应基准的完整化学复现。
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md
+├── MANIFEST.md
+├── modified-src/
+│   ├── api.f90
+│   ├── dlf_dimer.f90
+│   ├── dlf_lor_state.f90
+│   ├── dlf_phase_flag.f90
+│   └── CMakeLists.txt
+├── experiments/
+│   └── mb25/
+│       ├── run_mb25_with_breakdown.py
+│       └── inputs/
+│           └── R1_start_geom.xyz
+├── results/
+│   └── tables/
+│       ├── toy_main_table_R1_R25.csv
+│       ├── toy_step_breakdown_v3.csv
+│       ├── toy_main_table_R1_R25_reproduced.csv
+│       └── toy_step_breakdown_reproduced.csv
+├── scripts/
+│   └── plot_toy_step_breakdown.py
+├── docs/
+└── archive/
+Current Reproducible Status
+
+At the current stage, the repository supports a minimal reproducible demo:
+
+python experiments\mb25\run_mb25_with_breakdown.py --cases R1 --methods dimer
+
+This demo has been tested in the dlfind-test conda environment and produces:
+
+results\tables\toy_main_table_R1_R25_reproduced.csv
+results\tables\toy_step_breakdown_reproduced.csv
+
+The current minimal demo confirms that:
+
+the Python runner can import libdlfind;
+libdlfind.dll can be loaded;
+R1_start_geom.xyz can be read;
+DL-FIND can run through the callback interface;
+ForceCalls can be counted;
+results can be exported as CSV files.
+Environment
+
+The original local test environment used:
+
+conda environment: dlfind-test
+Python package: libdlfind
+DLL: libdlfind.dll
+
+To activate the environment:
+
+conda activate dlfind-test
+
+Check Python:
+
+python -c "import sys; print(sys.executable)"
+
+Check libdlfind:
+
+python -c "import libdlfind; print(libdlfind.__file__)"
+
+Check callback support:
+
+python -c "import libdlfind.callback; print('callback ok')"
+DLL Setup on Windows
+
+If needed, set the DLL path manually:
+
 set DLFIND_DLL_PATH=D:\Anaconda\envs\dlfind-test\Lib\site-packages\libdlfind\libdlfind.dll
-```
 
-Then run:
+The runner will also try to locate libdlfind.dll automatically from the installed libdlfind package directory.
 
-```bash
-python experiments/mb25/run_mb25_with_breakdown.py
-```
+On Windows / Python 3.8+, DLL dependency loading may require the DLL directory to be added explicitly. The runner handles this through os.add_dll_directory().
 
-To regenerate the example rotation/translation plot from the included table:
+Quick Start
+1. Run help
+python experiments\mb25\run_mb25_with_breakdown.py --help
+2. Run the minimal R1 Dimer demo
+python experiments\mb25\run_mb25_with_breakdown.py --cases R1 --methods dimer
+3. Run R1 with both Dimer and LOR
+python experiments\mb25\run_mb25_with_breakdown.py --cases R1 --methods dimer,lor
+4. Run selected cases
+python experiments\mb25\run_mb25_with_breakdown.py --cases R1,R9,R25 --methods dimer,lor
+5. Run all R1–R25 cases
+python experiments\mb25\run_mb25_with_breakdown.py --cases all --methods dimer,lor
 
-```bash
-python scripts/plot_toy_step_breakdown.py   --input results/tables/toy_step_breakdown_v3.csv   --output results/figures/toy
-```
+Full R1–R25 reproduction requires all corresponding input files:
 
-## Important notes
+experiments/mb25/inputs/R1_start_geom.xyz
+experiments/mb25/inputs/R2_start_geom.xyz
+...
+experiments/mb25/inputs/R25_start_geom.xyz
 
-1. The Fortran files are experimental modifications, not a polished upstream patch.
-2. `modified-src/CMakeLists.txt` has been adjusted to include `dlf_lor_state.f90` before `dlf_dimer.f90`.
-3. Some archived files keep older names such as `baker_R1_R25...`; these are historical outputs and should not be used as the authoritative cleaned result tables.
-4. The original thesis PDF is intentionally not included in this package to avoid publishing personal or review-related material.
+At the current stage, only the minimal R1 input is confirmed.
 
-## Recommended citation wording
+Output Files
 
-If you reference this repository, describe it as:
+The standardized runner writes reproduced result tables to:
 
-> Experimental research code and reproducibility materials for Dimer-type transition-state search tests based on DL-FIND, including a Müller–Brown MB-25 toy benchmark and an experimental LOR-Dimer branch.
+results/tables/toy_main_table_R1_R25_reproduced.csv
+results/tables/toy_step_breakdown_reproduced.csv
+
+Main result columns include:
+
+Reaction
+Method
+ForceCalls
+Steps
+FinalEnergy
+Status
+Time
+MaxCycle
+MaxForceCalls
+MB_DIMS
+Natoms
+
+Breakdown columns include:
+
+Reaction
+Method
+ForceCalls
+RotationCalls
+TranslationCalls
+UnclassifiedCalls
+Status
+
+Note: If RotationCalls and TranslationCalls are zero while UnclassifiedCalls equals ForceCalls, this means that the phase flag was not classified into rotation or translation during that run. The run may still be valid for total ForceCalls, but not for phase breakdown analysis.
+
+Plotting Existing Results
+
+To reproduce the toy step-breakdown figure from an existing CSV table:
+
+python scripts\plot_toy_step_breakdown.py --input results\tables\toy_step_breakdown_v3.csv --output results\figures\toy
+
+To plot newly reproduced results:
+
+python scripts\plot_toy_step_breakdown.py --input results\tables\toy_step_breakdown_reproduced.csv --output results\figures\toy
+Modified DL-FIND Source Files
+
+The directory modified-src/ contains selected Fortran source files used in the experimental build:
+
+api.f90
+dlf_dimer.f90
+dlf_lor_state.f90
+dlf_phase_flag.f90
+CMakeLists.txt
+
+These files are provided for inspection and reproducibility. They are not intended to replace the official DL-FIND distribution directly.
+
+In this experimental build, iopt=20 is used as an entry point for the LOR-style branch. This meaning is specific to this repository and should not be interpreted as the default upstream DL-FIND semantics.
+
+Known Limitations
+
+Current limitations:
+
+The repository currently confirms the minimal R1 + Dimer demo.
+Full R1–R25 reproduction requires additional R*_start_geom.xyz input files.
+The current benchmark uses a Müller–Brown toy potential, not the original Baker molecular PES.
+Phase breakdown may be unavailable or reported as unclassified depending on the rebuilt DLL and Fortran phase-flag instrumentation.
+The Fortran source files are experimental thesis-build files and may still contain implementation-specific assumptions.
+This repository is for research documentation and reproducibility, not for production use.
+Suggested Reproducibility Levels
+
+This repository is organized around layered reproducibility:
+
+Level 1: Read project structure and result semantics.
+Level 2: Run the minimal R1 Dimer demo.
+Level 3: Run R1 Dimer + LOR.
+Level 4: Run selected cases such as R1, R9, R25.
+Level 5: Reproduce all R1–R25 toy-PES results.
+Level 6: Rebuild the modified DL-FIND experimental DLL from source.
+
+The current confirmed level is:
+
+Level 2: Run the minimal R1 Dimer demo.
+Citation and Acknowledgement
+
+This project is based on experiments built around DL-FIND. Please cite the original DL-FIND work when using DL-FIND-related results.
+
+This repository is part of a thesis-related research-code organization effort and is maintained as a reproducible record of the experimental workflow.
