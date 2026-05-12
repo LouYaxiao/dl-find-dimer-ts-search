@@ -1,0 +1,38 @@
+dl-find-dimer-ts-search/.gitignore
+dl-find-dimer-ts-search/MANIFEST.md
+dl-find-dimer-ts-search/README.md
+dl-find-dimer-ts-search/archive/README.md
+dl-find-dimer-ts-search/archive/logs/DimerLORR1R6输出结果.docx
+dl-find-dimer-ts-search/archive/logs/Dimer输出结果.docx
+dl-find-dimer-ts-search/archive/prototypes/benchmark_runner.py
+dl-find-dimer-ts-search/archive/reference-docs/Baker 测试基准测试方案指南.pdf
+dl-find-dimer-ts-search/archive/reference-docs/Baker测试指南.pdf
+dl-find-dimer-ts-search/archive/reference-docs/DL-FIND Fortran-Python 混合编程调试全过程记录.pdf
+dl-find-dimer-ts-search/archive/reference-docs/Fortran 内核工程化实操指南.pdf
+dl-find-dimer-ts-search/archive/results/baker_R1_R25_dimer_lor_results.csv
+dl-find-dimer-ts-search/archive/results/baker_R1_R25_dimer_lor_results_v2.csv
+dl-find-dimer-ts-search/archive/results/baker_R1_R25_dimer_lor_results_v3.csv
+dl-find-dimer-ts-search/docs/build-notes.md
+dl-find-dimer-ts-search/docs/implementation-notes.md
+dl-find-dimer-ts-search/docs/interface-debugging-notes.md
+dl-find-dimer-ts-search/docs/known-limitations.md
+dl-find-dimer-ts-search/docs/reproducibility.md
+dl-find-dimer-ts-search/docs/result-semantics.md
+dl-find-dimer-ts-search/experiments/mb25/README.md
+dl-find-dimer-ts-search/experiments/mb25/inputs/README.md
+dl-find-dimer-ts-search/experiments/mb25/run_mb25_basic.py
+dl-find-dimer-ts-search/experiments/mb25/run_mb25_with_breakdown.original.py
+dl-find-dimer-ts-search/experiments/mb25/run_mb25_with_breakdown.py
+dl-find-dimer-ts-search/modified-src/CMakeLists.original.txt
+dl-find-dimer-ts-search/modified-src/CMakeLists.txt
+dl-find-dimer-ts-search/modified-src/README.md
+dl-find-dimer-ts-search/modified-src/api.f90
+dl-find-dimer-ts-search/modified-src/dl-find.f90
+dl-find-dimer-ts-search/modified-src/dlf_dimer.f90
+dl-find-dimer-ts-search/modified-src/dlf_lor_state.f90
+dl-find-dimer-ts-search/modified-src/dlf_phase_flag.f90
+dl-find-dimer-ts-search/results/README.md
+dl-find-dimer-ts-search/results/tables/toy_main_table_R1_R25.csv
+dl-find-dimer-ts-search/results/tables/toy_step_breakdown_v3.csv
+dl-find-dimer-ts-search/scripts/plot_toy_step_breakdown.original.py
+dl-find-dimer-ts-search/scripts/plot_toy_step_breakdown.py

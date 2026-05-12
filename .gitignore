@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Build outputs
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.mod
+*.o
+*.obj
+*.a
+*.dll
+*.dylib
+*.so
+*.exe
+
+# Logs and temporary outputs
+*.log
+*.tmp
+*.bak
+*.out
+
+# Large raw outputs
+outputs/
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
