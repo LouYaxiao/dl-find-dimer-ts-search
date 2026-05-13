@@ -282,6 +282,13 @@ Level 6: Rebuild the modified DL-FIND experimental DLL from source.
 The current confirmed level is:
 
 Level 5: Reproduce all R1–R25 toy-PES results.
+
+Confirmed:
+- total ForceCalls reproduction
+
+Not yet confirmed:
+- phase-level RotationCalls / TranslationCalls breakdown
+
 Citation and Acknowledgement
 
 This project is based on experiments built around DL-FIND. Please cite the original DL-FIND work when using DL-FIND-related results.
