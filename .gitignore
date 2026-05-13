@@ -4,6 +4,10 @@ __pycache__/
 .venv/
 venv/
 .env
+tree.txt
+FILE_TREE.txt
+*.dll
+*.dll.a
 
 # IDE
 .idea/
