@@ -121,6 +121,66 @@ The runner will also try to locate libdlfind.dll automatically from the installe
 
 On Windows / Python 3.8+, DLL dependency loading may require the DLL directory to be added explicitly. The runner handles this through os.add_dll_directory().
 
+## Before Running
+
+Please make sure the correct conda environment is activated:
+
+```cmd
+conda activate dlfind-test
+
+Check that the Python executable points to the intended environment:
+
+python -c "import sys; print(sys.executable)"
+
+It should look like:
+
+D:\Anaconda\envs\dlfind-test\python.exe
+
+Then check libdlfind.callback:
+
+python -c "import libdlfind.callback; print('callback ok')"
+
+If ModuleNotFoundError: No module named 'libdlfind.callback' appears, the environment is not activated correctly or the wrong Python interpreter is being used.
+
+
+然后提交：
+
+```cmd
+git add README.md
+git commit -m "Document conda environment activation requirement"
+2. 记录当前 R1 对照结果
+
+建议新建一个小文档：
+
+notepad docs\r1-demo-result.md
+
+写入：
+
+# R1 Minimal Demo Result
+
+This document records the first confirmed reproducible demo in this repository.
+
+## Command
+
+```cmd
+conda activate dlfind-test
+python experiments\mb25\run_mb25_with_breakdown.py --cases R1 --methods dimer,lor
+Result
+Reaction	Method	ForceCalls	Steps	FinalEnergy	Status
+R1	Dimer	39	39	-108.16672411665621	Finished
+R1	LOR	11	11	-80.76781812965706	Finished
+Notes
+This result uses the Müller–Brown toy PES projected onto coordinate dimensions (0, 1).
+The R1 label follows the Baker-style indexing convention used in the MB-25 toy benchmark.
+RotationCalls and TranslationCalls are currently reported as zero, while all calls are classified as UnclassifiedCalls. Therefore, this checkpoint confirms total ForceCalls reproduction, not phase-level breakdown reproduction.
+In this experimental build, iopt=20 is used as the LOR-style branch entry point.
+
+提交：
+
+```cmd
+git add docs\r1-demo-result.md
+git commit -m "Add R1 minimal demo result note"
+
 Quick Start
 1. Run help
 python experiments\mb25\run_mb25_with_breakdown.py --help
@@ -221,7 +281,7 @@ Level 6: Rebuild the modified DL-FIND experimental DLL from source.
 
 The current confirmed level is:
 
-Level 3: Run the minimal R1 Dimer + LOR demo.
+Level 5: Reproduce all R1–R25 toy-PES results.
 Citation and Acknowledgement
 
 This project is based on experiments built around DL-FIND. Please cite the original DL-FIND work when using DL-FIND-related results.
