@@ -1,3 +1,7 @@
 Reaction,Method,ForceCalls,RotationCalls,TranslationCalls,UnclassifiedCalls,Status
 R1,Dimer,39,0,0,39,Finished
 R1,LOR,11,0,0,11,Finished
+R9,Dimer,106,0,0,106,Finished
+R9,LOR,57,0,0,57,Finished
+R25,Dimer,39,0,0,39,Finished
+R25,LOR,11,0,0,11,Finished
