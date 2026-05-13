@@ -283,11 +283,29 @@ The current confirmed level is:
 
 Level 5: Reproduce all R1–R25 toy-PES results.
 
-Confirmed:
-- total ForceCalls reproduction
 
-Not yet confirmed:
-- phase-level RotationCalls / TranslationCalls breakdown
+## Confirmed Full MB-25 Toy-PES Run
+
+Command:
+
+```cmd
+python experiments\mb25\run_mb25_with_breakdown.py --cases all --methods dimer,lor --output-dir results\tables\full_mb25_run
+
+Confirmed output:
+
+25 Dimer runs
+25 LOR runs
+50 total result rows
+mean speedup = 3.4780
+
+The reproduced ForceCalls summary is stored in:
+
+results/tables/full_mb25_run/toy_forcecalls_summary_reproduced.csv
+
+Current limitation:
+
+RotationCalls and TranslationCalls are not yet classified in this run;
+all calls are currently reported as UnclassifiedCalls.
 
 Citation and Acknowledgement
 
