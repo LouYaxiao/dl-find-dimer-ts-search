@@ -221,7 +221,7 @@ Level 6: Rebuild the modified DL-FIND experimental DLL from source.
 
 The current confirmed level is:
 
-Level 2: Run the minimal R1 Dimer demo.
+Level 3: Run the minimal R1 Dimer + LOR demo.
 Citation and Acknowledgement
 
 This project is based on experiments built around DL-FIND. Please cite the original DL-FIND work when using DL-FIND-related results.
